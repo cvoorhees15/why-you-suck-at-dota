@@ -34,3 +34,22 @@ final class WhyYouSuckAtDotaTests: XCTestCase {
     }
 
 }
+
+final class OpenDotaManagerRankImageTests: XCTestCase {
+
+    func testRankImageForTierZeroIsEmpty() {
+        let manager = OpenDotaManager()
+        XCTAssertEqual(manager.getRankImage(rankTier: 0), "")
+    }
+
+    func testRankStarImageForTierZeroIsEmpty() {
+        let manager = OpenDotaManager()
+        XCTAssertEqual(manager.getRankStarImage(rankTier: 0), "")
+    }
+
+    func testRankImagesForNegativeTierAreEmpty() {
+        let manager = OpenDotaManager()
+        XCTAssertEqual(manager.getRankImage(rankTier: -1), "")
+        XCTAssertEqual(manager.getRankStarImage(rankTier: -1), "")
+    }
+}
