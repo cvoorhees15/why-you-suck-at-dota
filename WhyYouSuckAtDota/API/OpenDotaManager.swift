@@ -269,12 +269,12 @@ class OpenDotaManager {
     // Produce icon name for a given rank (used to grab rank icon from project assets)
     func getRankImage(rankTier: Int) -> String
     {
-        if (rankTier != 0) {
+        if (rankTier > 0) {
             let rankTierString = String(rankTier)
             return ("rank_icon_\(rankTierString.first!)")
         }
         else {
-            print("Invalid rank tier provided to fetch rank icon")
+            if (rankTier < 0) { print("Invalid rank tier provided to fetch rank icon") }
             return ""
         }
     }
@@ -282,12 +282,12 @@ class OpenDotaManager {
     // Produce image name for a given rank
     func getRankStarImage(rankTier: Int) -> String
     {
-        if (rankTier != 0) {
+        if (rankTier > 0) {
             let rankTierString = String(rankTier)
             return ("rank_star_\(rankTierString.last!)")
         }
         else {
-            print("Invalid rank tier provided to fetch stars")
+            if (rankTier < 0) { print("Invalid rank tier provided to fetch stars") }
             return ""
         }
     }
